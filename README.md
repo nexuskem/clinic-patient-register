@@ -12,6 +12,12 @@ Reception and ward staff sign in with Google to manage the clinic's patient regi
 - Remove records after a confirmation prompt
 - Filter the live list by ward (`Outpatient`, `Maternity`, `Paediatrics`, `Surgical`) or admitted patients only
 
+## Screenshots
+
+| Sign-In | Patient Form (Update) | Patient Register |
+| --- | --- | --- |
+| ![Staff Sign-In](public/assets/aistudio/image_b36f1f05.png) | ![Updated Patient](public/assets/aistudio/image_afda8f3a.png) | ![Patient Register](public/assets/aistudio/image_b458b8b5.png) |
+
 ## Patient fields & rules
 
 Documents live in the `patients` collection using `patientId` as the document ID. Client validation (`PatientValidator`) and `firestore.rules` both enforce:
