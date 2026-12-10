@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "A clinic patient registration record stored in Cloud Firestore. The document ID is the patientId (e.g., P0001).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated reception staff member UID owning this register record."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Patient full name (3 to 100 characters)."
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Female", "Male"],
+          "description": "Patient gender."
+        },
+        "age": {
+          "type": "integer",
+          "description": "Patient age in years (0 to 120)."
+        },
+        "phone": {
+          "type": "string",
+          "description": "10-digit Kenyan phone number starting with 07 or 01."
+        },
+        "ward": {
+          "type": "string",
+          "enum": ["Outpatient", "Maternity", "Paediatrics", "Surgical"],
+          "description": "Assigned clinic ward."
+        },
+        "admitted": {
+          "type": "boolean",
+          "description": "True if the patient is currently admitted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "gender",
+        "age",
+        "phone",
+        "ward",
+        "admitted",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Clinic patient register documents keyed by patientId (format P0001)."
+    }
+  }
+}

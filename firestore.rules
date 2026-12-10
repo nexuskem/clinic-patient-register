@@ -1,0 +1,95 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidPatientId(patientId) {
+      return patientId is string &&
+             patientId.size() == 5 &&
+             patientId.matches('^P[0-9]{4}$');
+    }
+
+    function isValidPatient(data) {
+      return data.userId is string &&
+             data.userId.size() > 0 &&
+             data.userId.size() <= 128 &&
+             data.fullName is string &&
+             data.fullName.size() >= 3 &&
+             data.fullName.size() <= 100 &&
+             data.gender is string &&
+             data.gender in ['Female', 'Male'] &&
+             data.age is int &&
+             data.age >= 0 &&
+             data.age <= 120 &&
+             data.phone is string &&
+             data.phone.size() == 10 &&
+             data.phone.matches('^(07|01)[0-9]{8}$') &&
+             data.ward is string &&
+             data.ward in ['Outpatient', 'Maternity', 'Paediatrics', 'Surgical'] &&
+             data.admitted is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    // --- Patients Collection ---
+    match /patients/{patientId} {
+      // Single-document read: allow authenticated owner even when checking non-existent ID before create
+      allow get: if isSignedIn() &&
+                    isValidPatientId(patientId) &&
+                    (resource == null || existing().userId == request.auth.uid);
+
+      // List queries: strictly enforced to records owned by the authenticated staff member
+      allow list: if isSignedIn() &&
+                     existing().userId == request.auth.uid;
+
+      // Create: strict document ID format (P0001), ownership, schema, and exact allowed keys
+      allow create: if isSignedIn() &&
+                       isValidPatientId(patientId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'fullName', 'gender', 'age', 'phone',
+                         'ward', 'admitted', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'fullName', 'gender', 'age', 'phone',
+                         'ward', 'admitted', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPatient(incoming());
+
+      // Update: preserve immutable userId and createdAt, validate post-write state, restrict diff keys
+      allow update: if isSignedIn() &&
+                       isValidPatientId(patientId) &&
+                       existing().userId == request.auth.uid &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidPatient(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'fullName', 'gender', 'age', 'phone', 'ward', 'admitted', 'updatedAt'
+                       ]);
+
+      // Delete: authenticated owner only
+      allow delete: if isSignedIn() &&
+                       isValidPatientId(patientId) &&
+                       existing().userId == request.auth.uid;
+    }
+  }
+}

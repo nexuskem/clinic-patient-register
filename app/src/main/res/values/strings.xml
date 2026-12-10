@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">Afya Bora</string>
+    <string name="clinic_full_name">Afya Bora Health Centre</string>
+    <string name="clinic_subtitle">Patient Register</string>
+    <string name="clinic_logo_desc">Afya Bora Health Centre logo</string>
+    <string name="staff_sign_in_title">Staff Sign-In</string>
+    <string name="staff_sign_in_desc">Sign in with your clinic Google account to continue.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="checking_session">Checking session…</string>
+    <string name="signing_in">Signing in…</string>
+    <string name="sign_out_desc">Sign out</string>
+
+    <string name="form_section_title">Patient Details</string>
+    <string name="label_patient_id">Patient ID</string>
+    <string name="placeholder_patient_id">P0001</string>
+    <string name="label_full_name">Full Name</string>
+    <string name="placeholder_full_name">Amina Wanjiku</string>
+    <string name="label_gender">Gender</string>
+    <string name="label_age">Age</string>
+    <string name="placeholder_age">0–120</string>
+    <string name="label_phone">Phone</string>
+    <string name="placeholder_phone">0712345678</string>
+    <string name="label_ward">Ward</string>
+    <string name="label_admitted">Currently admitted</string>
+
+    <string name="action_register">Register</string>
+    <string name="action_search">Search</string>
+    <string name="action_update">Update</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear">Clear</string>
+    <string name="search_by_id_desc">Search by ID</string>
+
+    <string name="delete_dialog_title">Remove patient?</string>
+    <string name="delete_dialog_confirm">Remove</string>
+    <string name="delete_dialog_cancel">Cancel</string>
+
+    <string name="list_section_title">Patients</string>
+    <string name="filter_ward_label">Ward</string>
+    <string name="filter_admitted_only">Show admitted only</string>
+    <string name="empty_register_title">No patients yet</string>
+    <string name="empty_register_subtitle">Add a patient or adjust filters.</string>
+    <string name="retry">Retry</string>
+</resources>

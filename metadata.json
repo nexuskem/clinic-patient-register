@@ -1,0 +1,6 @@
+{
+  "name": "Afya Bora",
+  "description": "Clinic Patient Register for Afya Bora Health Centre backed by Cloud Firestore with real-time ward and admission tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
