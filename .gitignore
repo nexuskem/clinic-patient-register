@@ -17,4 +17,14 @@ local.properties
 .env
 debug.keystore
 .android-preview/
+.build-outputs/
+.aistudio/
+**/build/
+node_modules/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.log
+*.hprof
 *-debug.log
