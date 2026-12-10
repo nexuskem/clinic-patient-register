@@ -16,6 +16,8 @@
     <string name="label_full_name">Full Name</string>
     <string name="placeholder_full_name">Amina Wanjiku</string>
     <string name="label_gender">Gender</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_male">Male</string>
     <string name="label_age">Age</string>
     <string name="placeholder_age">0–120</string>
     <string name="label_phone">Phone</string>

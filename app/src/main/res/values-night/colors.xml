@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clinic_primary">#2DD4BF</color>
+    <color name="clinic_on_primary">#003731</color>
+    <color name="clinic_primary_container">#115E59</color>
+    <color name="clinic_on_primary_container">#CCFBF1</color>
+
+    <color name="clinic_secondary">#7DD3FC</color>
+    <color name="clinic_on_secondary">#00344F</color>
+    <color name="clinic_secondary_container">#075985</color>
+    <color name="clinic_on_secondary_container">#E0F2FE</color>
+
+    <color name="clinic_tertiary">#FBBF24</color>
+    <color name="clinic_on_tertiary">#451A03</color>
+    <color name="clinic_tertiary_container">#78350F</color>
+    <color name="clinic_on_tertiary_container">#FEF3C7</color>
+
+    <color name="clinic_error">#FFB4AB</color>
+    <color name="clinic_on_error">#690005</color>
+    <color name="clinic_error_container">#93000A</color>
+    <color name="clinic_on_error_container">#FFDAD6</color>
+
+    <color name="clinic_background">#0B1413</color>
+    <color name="clinic_on_background">#E0ECE9</color>
+    <color name="clinic_surface">#121F1D</color>
+    <color name="clinic_on_surface">#E0ECE9</color>
+    <color name="clinic_surface_variant">#1D2E2B</color>
+    <color name="clinic_on_surface_variant">#B3C7C2</color>
+    <color name="clinic_outline">#7B938D</color>
+    <color name="clinic_outline_variant">#2E433F</color>
+</resources>

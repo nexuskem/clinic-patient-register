@@ -1,10 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="clinic_primary">#0F766E</color>
+    <color name="clinic_on_primary">#FFFFFF</color>
+    <color name="clinic_primary_container">#CCFBF1</color>
+    <color name="clinic_on_primary_container">#064E3B</color>
+
+    <color name="clinic_secondary">#0369A1</color>
+    <color name="clinic_on_secondary">#FFFFFF</color>
+    <color name="clinic_secondary_container">#E0F2FE</color>
+    <color name="clinic_on_secondary_container">#0C4A6E</color>
+
+    <color name="clinic_tertiary">#B45309</color>
+    <color name="clinic_on_tertiary">#FFFFFF</color>
+    <color name="clinic_tertiary_container">#FEF3C7</color>
+    <color name="clinic_on_tertiary_container">#78350F</color>
+
+    <color name="clinic_error">#BA1A1A</color>
+    <color name="clinic_on_error">#FFFFFF</color>
+    <color name="clinic_error_container">#FFDAD6</color>
+    <color name="clinic_on_error_container">#410002</color>
+
+    <color name="clinic_background">#F6FAF9</color>
+    <color name="clinic_on_background">#111C1A</color>
+    <color name="clinic_surface">#FFFFFF</color>
+    <color name="clinic_on_surface">#14201E</color>
+    <color name="clinic_surface_variant">#E5F0ED</color>
+    <color name="clinic_on_surface_variant">#435954</color>
+    <color name="clinic_outline">#738B85</color>
+    <color name="clinic_outline_variant">#C7DBD5</color>
 </resources>

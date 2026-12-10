@@ -1,6 +1,6 @@
 # Afya Bora
 
-Clinic patient register app for Afya Bora Health Centre, built with Kotlin, Jetpack Compose, and Cloud Firestore.
+Clinic patient register app for Afya Bora Health Centre, built with Java, Android XML Views, and Cloud Firestore.
 
 ## What it does
 
@@ -32,11 +32,13 @@ Documents live in the `patients` collection using `patientId` as the document ID
 
 ## Where things live
 
-- `app/src/main/java/com/example/MainActivity.kt` — entry point and Google Sign-In gate
-- `app/src/main/java/com/example/model/Patient.kt` — data model and `PatientValidator`
-- `app/src/main/java/com/example/data/PatientRepository.kt` — Firestore listeners and CRUD calls
-- `app/src/main/java/com/example/ui/auth/` — Credential Manager sign-in flow
-- `app/src/main/java/com/example/ui/register/` — registration form, filters, and patient list
+- `app/src/main/java/com/example/MainActivity.java` — entry point, Google Sign-In gate, form bindings, and filters
+- `app/src/main/java/com/example/model/Patient.java` — Firestore POJO model (`isAdmitted` / `setAdmitted`)
+- `app/src/main/java/com/example/model/PatientValidator.java` — input validation helpers
+- `app/src/main/java/com/example/data/PatientRepository.java` — Firestore snapshot listeners and CRUD calls
+- `app/src/main/java/com/example/ui/auth/GoogleSignInHelper.java` — Credential Manager sign-in flow
+- `app/src/main/java/com/example/ui/register/PatientAdapter.java` — `RecyclerView.Adapter` for the live patient list
+- `app/src/main/res/layout/` — XML layouts (`activity_main.xml`, `view_auth.xml`, `view_register.xml`, `item_patient.xml`)
 - `firestore.rules` & `firestore.test.js` — security rules and emulator tests
 - `LAB_REPORT.md` — interface sketch, test table, and lab report question answers
 
@@ -45,7 +47,7 @@ Documents live in the `patients` collection using `patientId` as the document ID
 Compile and run the validation unit tests:
 
 ```bash
-./gradlew :app:compileDebugKotlin
+./gradlew :app:compileDebugJavaWithJavac
 ./gradlew :app:testDebugUnitTest --tests "com.example.PatientValidatorTest"
 ```
 

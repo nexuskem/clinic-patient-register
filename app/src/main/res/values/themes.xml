@@ -1,5 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.AfyaBora" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/clinic_primary</item>
+        <item name="colorOnPrimary">@color/clinic_on_primary</item>
+        <item name="colorPrimaryContainer">@color/clinic_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/clinic_on_primary_container</item>
 
-    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar" />
+        <item name="colorSecondary">@color/clinic_secondary</item>
+        <item name="colorOnSecondary">@color/clinic_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/clinic_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/clinic_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/clinic_tertiary</item>
+        <item name="colorOnTertiary">@color/clinic_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/clinic_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/clinic_on_tertiary_container</item>
+
+        <item name="colorError">@color/clinic_error</item>
+        <item name="colorOnError">@color/clinic_on_error</item>
+        <item name="colorErrorContainer">@color/clinic_error_container</item>
+        <item name="colorOnErrorContainer">@color/clinic_on_error_container</item>
+
+        <item name="android:colorBackground">@color/clinic_background</item>
+        <item name="colorOnBackground">@color/clinic_on_background</item>
+        <item name="colorSurface">@color/clinic_surface</item>
+        <item name="colorOnSurface">@color/clinic_on_surface</item>
+        <item name="colorSurfaceVariant">@color/clinic_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/clinic_on_surface_variant</item>
+        <item name="colorOutline">@color/clinic_outline</item>
+        <item name="colorOutlineVariant">@color/clinic_outline_variant</item>
+
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+    </style>
 </resources>
